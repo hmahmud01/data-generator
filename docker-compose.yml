@@ -1,0 +1,28 @@
+services:
+  data-generator:
+    build: .
+    container_name: data-generator
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - THREADS=4   # optional override for workers
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 2G
+    restart: unless-stopped
+
+    # 🔥 important for heavy streaming
+    ulimits:
+      nofile:
+        soft: 65535
+        hard: 65535
+
+    # optional logging control
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "50m"
+        max-file: "3"
